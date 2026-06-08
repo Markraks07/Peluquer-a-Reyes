@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | Peluquería Reyes</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css"> <!-- Reutilizamos tu CSS base -->
+
+    <style>
+        /* Estilos específicos para el Admin Panel */
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .admin-container {
+            width: 100%;
+            max-width: 1000px;
+            padding: 20px;
+            display: none;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header-admin {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .reservas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .reserva-card {
+            padding: 25px;
+            position: relative;
+        }
+
+        .reserva-card h4 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .reserva-card p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .reserva-card p i {
+            width: 20px;
+            color: var(--text-muted);
+        }
+
+        .status-select {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .status-select.pendiente {
+            border-left: 4px solid #f39c12;
+        }
+
+        .status-select.confirmada {
+            border-left: 4px solid #2ecc71;
+        }
+
+        .status-select.cancelada {
+            border-left: 4px solid #e74c3c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Pantalla de Login -->
+    <div id="loginView" class="login-container glass">
+        <h2 class="gold-text mb-1"
+            style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 20px;">Acceso Privado</h2>
+        <form id="loginForm">
+            <div class="form-group mb-1" style="margin-bottom: 15px;">
+                <input type="email" id="email" placeholder="Correo Electrónico" required>
+            </div>
+            <div class="form-group mb-1" style="margin-bottom: 20px;">
+                <input type="password" id="password" placeholder="Contraseña" required>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Entrar</button>
+        </form>
+    </div>
+
+    <!-- Panel de Control (Oculto por defecto) -->
+    <div id="dashboardView" class="admin-container">
+        <div class="header-admin">
+            <div>
+                <a href="index.html"
+                    style="color: var(--gold); text-decoration: none; font-size: 0.9rem; margin-bottom: 15px; display: inline-block; transition: opacity 0.3s;"
+                    onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+                    <i class="fas fa-arrow-left"></i> Volver a la web pública
+                </a>
+
+                <h1 style="font-family: 'Playfair Display', serif; font-size: 2.5rem;">Panel de <span
+                        class="gold-text">Reservas</span></h1>
+                <p>Gestiona las citas de Peluquería Reyes</p>
+            </div>
+            <button id="btnLogout" class="btn btn-secondary">Cerrar Sesión</button>
+        </div>
+
+        <div id="reservasList" class="reservas-grid">
+            <!-- Las reservas se cargarán aquí por JS -->
+            <p style="text-align: center; width: 100%;">Cargando reservas...</p>
+        </div>
+        <div id="reservasList" class="reservas-grid">
+            <p style="text-align: center; width: 100%;">Cargando reservas...</p>
+        </div>
+
+        <div style="margin-top: 50px;">
+            <h3
+                style="font-family: 'Playfair Display', serif; color: var(--gold); border-bottom: 1px solid rgba(255, 215, 0, 0.3); padding-bottom: 10px; margin-bottom: 20px;">
+                <i class="fas fa-history"></i> Historial de Reservas
+            </h3>
+            <div id="historialList" class="reservas-grid" style="opacity: 0.65;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>
